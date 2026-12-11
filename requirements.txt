@@ -1,0 +1,34 @@
+# Core configuration & utilities
+pyyaml>=6.0.1
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+python-dotenv>=1.0.1
+joblib>=1.4.0
+tqdm>=4.66.0
+
+# Geospatial & Sentinel-2 STAC
+numpy>=2.0.0
+pandas>=2.2.0
+scipy>=1.13.0
+rasterio>=1.4.0
+shapely>=2.0.4
+pyproj>=3.6.1
+pystac-client>=0.8.3
+planetary-computer>=1.0.0
+requests>=2.32.0
+httpx>=0.27.0
+
+# Machine Learning, Tuning & Explainability
+scikit-learn>=1.5.0
+xgboost>=2.1.0
+optuna>=3.6.0
+shap>=0.46.0
+matplotlib>=3.9.0
+
+# Serving & Testing
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pytest>=8.3.0
+
+# Optional for Model 1 MobileNetV2 U-Net (--model unet):
+# Install separately if needed: pip install torch torchvision

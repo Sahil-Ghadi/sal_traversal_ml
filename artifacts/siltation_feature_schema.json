@@ -1,0 +1,200 @@
+{
+  "features": [
+    "wave_height_mean",
+    "wave_height_max",
+    "wave_period_mean",
+    "swell_height_mean",
+    "swell_height_max",
+    "wave_energy_flux",
+    "swell_energy_flux",
+    "onshore_wave_alignment",
+    "onshore_wave_power",
+    "wave_height_mean_3d",
+    "wave_height_max_7d",
+    "wave_energy_mean_3d",
+    "wave_energy_mean_7d",
+    "wave_energy_max_14d",
+    "onshore_wave_power_7d",
+    "swell_height_mean_7d",
+    "precip_sum_mm",
+    "precip_sum_3d",
+    "precip_sum_7d",
+    "precip_sum_14d",
+    "precip_sum_30d",
+    "wind_speed_max",
+    "wind_gusts_max_7d",
+    "wind_onshore_stress_3d",
+    "pressure_drop_3d",
+    "tidal_spring_index",
+    "sin_doy",
+    "cos_doy",
+    "latest_sandbar_area_m2",
+    "latest_min_width_m",
+    "days_since_last_sat_obs"
+  ],
+  "feature_metadata": [
+    {
+      "name": "wave_height_mean",
+      "label": "Daily Mean Significant Wave Height",
+      "unit": "m"
+    },
+    {
+      "name": "wave_height_max",
+      "label": "Daily Peak Wave Height",
+      "unit": "m"
+    },
+    {
+      "name": "wave_period_mean",
+      "label": "Daily Mean Wave Period",
+      "unit": "s"
+    },
+    {
+      "name": "swell_height_mean",
+      "label": "Daily Mean Swell Wave Height",
+      "unit": "m"
+    },
+    {
+      "name": "swell_height_max",
+      "label": "Daily Peak Swell Wave Height",
+      "unit": "m"
+    },
+    {
+      "name": "wave_energy_flux",
+      "label": "Daily Wave Energy Flux (Hs^2 * Tp)",
+      "unit": "m^2*s"
+    },
+    {
+      "name": "swell_energy_flux",
+      "label": "Daily Swell Energy Flux",
+      "unit": "m^2*s"
+    },
+    {
+      "name": "onshore_wave_alignment",
+      "label": "Onshore Wave Incidence Alignment (cos)",
+      "unit": "index"
+    },
+    {
+      "name": "onshore_wave_power",
+      "label": "Onshore-Directed Wave Power",
+      "unit": "m^2*s"
+    },
+    {
+      "name": "wave_height_mean_3d",
+      "label": "3-Day Mean Wave Height",
+      "unit": "m"
+    },
+    {
+      "name": "wave_height_max_7d",
+      "label": "7-Day Max Wave Height",
+      "unit": "m"
+    },
+    {
+      "name": "wave_energy_mean_3d",
+      "label": "3-Day Mean Wave Energy Flux",
+      "unit": "m^2*s"
+    },
+    {
+      "name": "wave_energy_mean_7d",
+      "label": "7-Day Mean Wave Energy Flux",
+      "unit": "m^2*s"
+    },
+    {
+      "name": "wave_energy_max_14d",
+      "label": "14-Day Peak Wave Energy Flux",
+      "unit": "m^2*s"
+    },
+    {
+      "name": "onshore_wave_power_7d",
+      "label": "7-Day Mean Onshore Wave Power",
+      "unit": "m^2*s"
+    },
+    {
+      "name": "swell_height_mean_7d",
+      "label": "7-Day Mean Swell Height",
+      "unit": "m"
+    },
+    {
+      "name": "precip_sum_mm",
+      "label": "Daily Rainfall",
+      "unit": "mm"
+    },
+    {
+      "name": "precip_sum_3d",
+      "label": "3-Day Cumulative Rainfall (Runoff Proxy)",
+      "unit": "mm"
+    },
+    {
+      "name": "precip_sum_7d",
+      "label": "7-Day Cumulative Rainfall (Runoff Proxy)",
+      "unit": "mm"
+    },
+    {
+      "name": "precip_sum_14d",
+      "label": "14-Day Cumulative Rainfall (Watershed Load)",
+      "unit": "mm"
+    },
+    {
+      "name": "precip_sum_30d",
+      "label": "30-Day Cumulative Rainfall (Monsoon Saturation)",
+      "unit": "mm"
+    },
+    {
+      "name": "wind_speed_max",
+      "label": "Daily Peak Wind Speed (10m)",
+      "unit": "km/h"
+    },
+    {
+      "name": "wind_gusts_max_7d",
+      "label": "7-Day Peak Wind Gusts",
+      "unit": "km/h"
+    },
+    {
+      "name": "wind_onshore_stress_3d",
+      "label": "3-Day Onshore Wind Stress Proxy",
+      "unit": "km^2/h^2"
+    },
+    {
+      "name": "pressure_drop_3d",
+      "label": "3-Day Surface Pressure Drop",
+      "unit": "hPa"
+    },
+    {
+      "name": "tidal_spring_index",
+      "label": "Spring-Neap Lunar Tidal Cycle Index",
+      "unit": "0-1"
+    },
+    {
+      "name": "sin_doy",
+      "label": "Seasonal Cycle (sin day-of-year)",
+      "unit": "index"
+    },
+    {
+      "name": "cos_doy",
+      "label": "Seasonal Cycle (cos day-of-year)",
+      "unit": "index"
+    },
+    {
+      "name": "latest_sandbar_area_m2",
+      "label": "Latest Observed Sandbar Area",
+      "unit": "m^2"
+    },
+    {
+      "name": "latest_min_width_m",
+      "label": "Latest Observed Min Channel Width",
+      "unit": "m"
+    },
+    {
+      "name": "days_since_last_sat_obs",
+      "label": "Days Since Last Clear Sentinel-2 Pass",
+      "unit": "days"
+    }
+  ],
+  "classes": {
+    "0": "Low",
+    "1": "Moderate",
+    "2": "High"
+  },
+  "coast_normal_deg": 255.0,
+  "lunar_reference_date": "2021-01-13",
+  "safety_disclaimer": "ADVISORY ONLY: Neither model predicts safe navigation paths or certifies a passage as safe. Satellite trends track historical sandbar morphology, and siltation risk alerts prompt harbour coordinators to inspect the channel."
+}

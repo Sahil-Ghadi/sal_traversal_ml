@@ -1,0 +1,164 @@
+{
+  "primary_model": "random_forest",
+  "split_summary": {
+    "train_scenes": 73,
+    "val_scenes": 15,
+    "test_scenes": 17,
+    "trainval_pixels": 132000,
+    "test_pixels": 25500
+  },
+  "random_forest": {
+    "best_params": {
+      "n_estimators": 80,
+      "min_samples_leaf": 10,
+      "max_features": 0.5,
+      "max_depth": 16
+    },
+    "cv_macro_f1": 0.9671,
+    "test_metrics": {
+      "macro_f1": 0.9658,
+      "accuracy": 0.9659,
+      "sandbar_iou": 0.9107,
+      "sandbar_precision": 0.9183,
+      "sandbar_recall": 0.9909,
+      "class_iou": {
+        "water": 0.9942,
+        "sandbar": 0.9107,
+        "land_veg": 0.8995
+      },
+      "confusion_matrix": [
+        [
+          8461,
+          4,
+          35
+        ],
+        [
+          1,
+          8423,
+          76
+        ],
+        [
+          9,
+          745,
+          7746
+        ]
+      ],
+      "classification_report": {
+        "water": {
+          "precision": 0.9988195018297722,
+          "recall": 0.9954117647058823,
+          "f1-score": 0.9971127217017265,
+          "support": 8500.0
+        },
+        "sandbar": {
+          "precision": 0.9183384212821631,
+          "recall": 0.9909411764705882,
+          "f1-score": 0.9532593933906746,
+          "support": 8500.0
+        },
+        "land_veg": {
+          "precision": 0.9858724704085529,
+          "recall": 0.9112941176470588,
+          "f1-score": 0.9471174420737299,
+          "support": 8500.0
+        },
+        "accuracy": 0.9658823529411765,
+        "macro avg": {
+          "precision": 0.9676767978401628,
+          "recall": 0.9658823529411764,
+          "f1-score": 0.9658298523887104,
+          "support": 25500.0
+        },
+        "weighted avg": {
+          "precision": 0.9676767978401628,
+          "recall": 0.9658823529411765,
+          "f1-score": 0.9658298523887103,
+          "support": 25500.0
+        }
+      }
+    },
+    "feature_importances": {
+      "AWEI_sh": 0.2999,
+      "NDVI": 0.2762,
+      "MNDWI": 0.1454,
+      "NDVI_mean3": 0.0985,
+      "MNDWI_mean3": 0.0554,
+      "NDWI": 0.0499,
+      "B11": 0.0249,
+      "B04": 0.0195,
+      "B03": 0.0072,
+      "BSI_mean3": 0.006,
+      "BSI": 0.004,
+      "B08": 0.0038,
+      "Red_Green_Ratio": 0.003,
+      "B02": 0.0026,
+      "MNDWI_std3": 0.002,
+      "BSI_std3": 0.0016
+    },
+    "artifact_path": "C:\\Users\\Sahil Ghadi\\Desktop\\Projects\\sal_traversal_ml\\artifacts\\sandbar_rf_model.joblib"
+  },
+  "spectral_baseline": {
+    "test_metrics": {
+      "macro_f1": 0.9317,
+      "accuracy": 0.9307,
+      "sandbar_iou": 0.8285,
+      "sandbar_precision": 0.8285,
+      "sandbar_recall": 1.0,
+      "class_iou": {
+        "water": 0.9378,
+        "sandbar": 0.8285,
+        "land_veg": 0.8539
+      },
+      "confusion_matrix": [
+        [
+          7971,
+          523,
+          6
+        ],
+        [
+          0,
+          8500,
+          0
+        ],
+        [
+          0,
+          1237,
+          7263
+        ]
+      ],
+      "classification_report": {
+        "water": {
+          "precision": 1.0,
+          "recall": 0.937764705882353,
+          "f1-score": 0.9678829457834983,
+          "support": 8500.0
+        },
+        "sandbar": {
+          "precision": 0.8284600389863548,
+          "recall": 1.0,
+          "f1-score": 0.906183368869936,
+          "support": 8500.0
+        },
+        "land_veg": {
+          "precision": 0.9991745769706974,
+          "recall": 0.8544705882352941,
+          "f1-score": 0.9211744562115544,
+          "support": 8500.0
+        },
+        "accuracy": 0.9307450980392157,
+        "macro avg": {
+          "precision": 0.942544871985684,
+          "recall": 0.9307450980392158,
+          "f1-score": 0.931746923621663,
+          "support": 25500.0
+        },
+        "weighted avg": {
+          "precision": 0.942544871985684,
+          "recall": 0.9307450980392157,
+          "f1-score": 0.9317469236216629,
+          "support": 25500.0
+        }
+      }
+    }
+  }
+}

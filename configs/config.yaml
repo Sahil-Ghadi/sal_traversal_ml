@@ -1,0 +1,128 @@
+project:
+  name: "sal-river-ml"
+  version: "1.0.0"
+  location_name: "River Sal Mouth (Cutbona - Betul, Goa)"
+  safety_disclaimer: >-
+    ADVISORY ONLY: Neither model predicts safe navigation paths or certifies a
+    passage as safe. Satellite trends track historical sandbar morphology, and
+    siltation risk alerts prompt harbour coordinators to inspect the channel.
+
+aoi:
+  center:
+    lat: 15.145
+    lon: 73.945
+  # [min_lon, min_lat, max_lon, max_lat]
+  bbox: [73.930, 15.130, 73.960, 15.160]
+  # Metric CRS for Goa (UTM Zone 43N) for accurate area (m^2) and width (m)
+  target_crs: "EPSG:32643"
+  resolution_m: 10.0
+  # Focused corridor around the River Sal bar/mouth between Betul & Cutbona approach
+  mouth_corridor_bbox: [73.938, 15.139, 73.953, 15.152]
+  # Coastline outward normal azimuth (degrees clockwise from North; WSW facing Arabian Sea)
+  coast_normal_deg: 255.0
+
+sentinel:
+  stac_url: "https://planetarycomputer.microsoft.com/api/stac/v1"
+  collection: "sentinel-2-l2a"
+  date_range:
+    start: "2019-01-01"
+    end: "auto"
+  max_scene_cloud_cover: 25.0
+  max_aoi_cloud_fraction: 0.15
+  min_valid_pixel_fraction: 0.85
+  bands: ["B02", "B03", "B04", "B08", "B11", "SCL"]
+  max_scenes: 120
+
+satellite_model:
+  classes:
+    0: "water"
+    1: "sandbar"
+    2: "land_veg"
+  ignore_label: -1
+  spectral_thresholds:
+    ndwi_water_min: 0.05
+    mndwi_water_min: 0.00
+    ndvi_veg_min: 0.25
+    bsi_sand_min: -0.05
+    water_buffer_px: 35
+  split:
+    train_frac: 0.70
+    val_frac: 0.15
+    test_frac: 0.15
+  random_forest:
+    max_pixels_per_scene: 1500
+    cv_splits: 4
+    n_iter_search: 6
+    random_state: 42
+    param_grid:
+      n_estimators: [80, 120, 160]
+      max_depth: [8, 12, 16]
+      min_samples_leaf: [5, 10, 20]
+      max_features: ["sqrt", 0.5]
+  unet:
+    patch_size: 128
+    epochs: 12
+    batch_size: 8
+    learning_rate: 0.001
+  morphology:
+    closing_kernel_px: 3
+    opening_kernel_px: 2
+    min_sandbar_area_m2: 400.0
+    # Latitude band across the immediate river mouth throat for width measurement
+    mouth_transect_lat_band: [15.140, 15.149]
+    min_channel_run_px: 2
+
+metocean:
+  marine_api_url: "https://marine-api.open-meteo.com/v1/marine"
+  weather_archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  weather_forecast_url: "https://api.open-meteo.com/v1/forecast"
+  timezone: "Asia/Kolkata"
+  date_range:
+    start: "2021-10-01"
+    end: "auto"
+  marine_hourly_vars:
+    - "wave_height"
+    - "wave_direction"
+    - "wave_period"
+    - "swell_wave_height"
+    - "swell_wave_direction"
+    - "swell_wave_period"
+  weather_hourly_vars:
+    - "precipitation"
+    - "rain"
+    - "wind_speed_10m"
+    - "wind_direction_10m"
+    - "wind_gusts_10m"
+    - "surface_pressure"
+
+siltation_model:
+  classes: ["Low", "Moderate", "High"]
+  rolling_windows_days: [1, 3, 7, 14, 30]
+  # Astronomical reference epoch for spring-neap synodic cycle (~14.765 days)
+  lunar_reference_date: "2021-01-13"
+  labeling:
+    satellite_anchor_half_window_days: 3
+    satellite_sample_weight: 3.0
+    proxy_sample_weight: 1.0
+    # Physics proxy risk quantile/threshold cutoffs aligned to Low / Moderate / High
+    moderate_index_threshold: 0.40
+    high_index_threshold: 0.70
+  split:
+    test_frac: 0.20
+    cv_splits: 5
+    cv_gap_days: 14
+  optuna:
+    n_trials: 40
+    metric: "f1_macro"
+    random_state: 42
+  shap:
+    top_k_drivers: 3
+    background_samples: 200
+
+paths:
+  raw_sentinel_dir: "data/raw/sentinel"
+  raw_metocean_dir: "data/raw/metocean"
+  processed_dir: "data/processed"
+  processed_sentinel_dir: "data/processed/sentinel"
+  manual_masks_dir: "data/processed/manual_masks"
+  artifacts_dir: "artifacts"

@@ -1,0 +1,25 @@
+# Environments & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw & intermediate data caches (keep folder structure via .gitkeep)
+data/raw/sentinel/*
+!data/raw/sentinel/.gitkeep
+data/raw/metocean/*
+!data/raw/metocean/.gitkeep
+data/processed/sentinel/*
+!data/processed/sentinel/.gitkeep
+data/processed/*.parquet
+data/processed/*.npz
+!data/processed/.gitkeep
+!data/processed/manual_masks/.gitkeep
+
+# Logs & OS artifacts
+*.log
+.DS_Store
+Thumbs.db

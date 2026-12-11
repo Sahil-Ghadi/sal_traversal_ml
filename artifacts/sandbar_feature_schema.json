@@ -1,0 +1,29 @@
+{
+  "model_type": "RandomForestClassifier",
+  "features": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "NDWI",
+    "MNDWI",
+    "NDVI",
+    "BSI",
+    "AWEI_sh",
+    "Red_Green_Ratio",
+    "MNDWI_mean3",
+    "MNDWI_std3",
+    "NDVI_mean3",
+    "BSI_mean3",
+    "BSI_std3"
+  ],
+  "classes": {
+    "0": "water",
+    "1": "sandbar",
+    "2": "land_veg"
+  },
+  "ignore_label": -1,
+  "target_crs": "EPSG:32643",
+  "resolution_m": 10.0
+}
