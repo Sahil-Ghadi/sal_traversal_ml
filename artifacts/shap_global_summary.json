@@ -4,311 +4,311 @@
     {
       "feature": "precip_sum_14d",
       "label": "14-Day Cumulative Rainfall (Watershed Load)",
-      "mean_abs_shap": 0.90233,
+      "mean_abs_shap": 0.95713,
       "per_class_mean_abs_shap": {
-        "Low": 0.90971,
-        "Moderate": 0.47237,
-        "High": 1.32489
+        "Low": 1.25475,
+        "Moderate": 0.42739,
+        "High": 1.18925
       }
     },
     {
       "feature": "wave_height_max_7d",
       "label": "7-Day Max Wave Height",
-      "mean_abs_shap": 0.53956,
+      "mean_abs_shap": 0.68902,
       "per_class_mean_abs_shap": {
-        "Low": 0.83706,
-        "Moderate": 0.14735,
-        "High": 0.63428
+        "Low": 1.03228,
+        "Moderate": 0.51559,
+        "High": 0.51918
       }
     },
     {
       "feature": "swell_height_mean_7d",
       "label": "7-Day Mean Swell Height",
-      "mean_abs_shap": 0.40232,
+      "mean_abs_shap": 0.54518,
       "per_class_mean_abs_shap": {
-        "Low": 0.58983,
-        "Moderate": 0.21277,
-        "High": 0.40437
-      }
-    },
-    {
-      "feature": "wave_energy_mean_7d",
-      "label": "7-Day Mean Wave Energy Flux",
-      "mean_abs_shap": 0.37939,
-      "per_class_mean_abs_shap": {
-        "Low": 0.36838,
-        "Moderate": 0.44273,
-        "High": 0.32706
-      }
-    },
-    {
-      "feature": "tidal_spring_index",
-      "label": "Spring-Neap Lunar Tidal Cycle Index",
-      "mean_abs_shap": 0.26048,
-      "per_class_mean_abs_shap": {
-        "Low": 0.21317,
-        "Moderate": 0.05598,
-        "High": 0.51228
-      }
-    },
-    {
-      "feature": "days_since_last_sat_obs",
-      "label": "Days Since Last Clear Sentinel-2 Pass",
-      "mean_abs_shap": 0.25481,
-      "per_class_mean_abs_shap": {
-        "Low": 0.36958,
-        "Moderate": 0.05386,
-        "High": 0.34098
-      }
-    },
-    {
-      "feature": "latest_min_width_m",
-      "label": "Latest Observed Min Channel Width",
-      "mean_abs_shap": 0.2193,
-      "per_class_mean_abs_shap": {
-        "Low": 0.10638,
-        "Moderate": 0.10788,
-        "High": 0.44365
-      }
-    },
-    {
-      "feature": "wave_energy_max_14d",
-      "label": "14-Day Peak Wave Energy Flux",
-      "mean_abs_shap": 0.21703,
-      "per_class_mean_abs_shap": {
-        "Low": 0.12035,
-        "Moderate": 0.14936,
-        "High": 0.38139
+        "Low": 0.74793,
+        "Moderate": 0.41085,
+        "High": 0.47675
       }
     },
     {
       "feature": "onshore_wave_power_7d",
       "label": "7-Day Mean Onshore Wave Power",
-      "mean_abs_shap": 0.16297,
+      "mean_abs_shap": 0.41158,
       "per_class_mean_abs_shap": {
-        "Low": 0.05819,
-        "Moderate": 0.13604,
-        "High": 0.2947
-      }
-    },
-    {
-      "feature": "wind_gusts_max_7d",
-      "label": "7-Day Peak Wind Gusts",
-      "mean_abs_shap": 0.11202,
-      "per_class_mean_abs_shap": {
-        "Low": 0.08181,
-        "Moderate": 0.05121,
-        "High": 0.20306
-      }
-    },
-    {
-      "feature": "cos_doy",
-      "label": "Seasonal Cycle (cos day-of-year)",
-      "mean_abs_shap": 0.10595,
-      "per_class_mean_abs_shap": {
-        "Low": 0.05412,
-        "Moderate": 0.16499,
-        "High": 0.09874
+        "Low": 0.18386,
+        "Moderate": 0.42262,
+        "High": 0.62828
       }
     },
     {
       "feature": "sin_doy",
       "label": "Seasonal Cycle (sin day-of-year)",
-      "mean_abs_shap": 0.09428,
+      "mean_abs_shap": 0.40014,
       "per_class_mean_abs_shap": {
-        "Low": 0.12993,
-        "Moderate": 0.10102,
-        "High": 0.05191
+        "Low": 0.45634,
+        "Moderate": 0.29341,
+        "High": 0.45065
       }
     },
     {
-      "feature": "latest_sandbar_area_m2",
-      "label": "Latest Observed Sandbar Area",
-      "mean_abs_shap": 0.0875,
+      "feature": "tidal_spring_index",
+      "label": "Spring-Neap Lunar Tidal Cycle Index",
+      "mean_abs_shap": 0.36517,
       "per_class_mean_abs_shap": {
-        "Low": 0.06267,
-        "Moderate": 0.18849,
-        "High": 0.01134
+        "Low": 0.45368,
+        "Moderate": 0.17726,
+        "High": 0.46458
       }
     },
     {
-      "feature": "precip_sum_7d",
-      "label": "7-Day Cumulative Rainfall (Runoff Proxy)",
-      "mean_abs_shap": 0.08584,
+      "feature": "wave_energy_mean_7d",
+      "label": "7-Day Mean Wave Energy Flux",
+      "mean_abs_shap": 0.22341,
       "per_class_mean_abs_shap": {
-        "Low": 0.16558,
-        "Moderate": 0.05346,
-        "High": 0.03847
+        "Low": 0.24665,
+        "Moderate": 0.21136,
+        "High": 0.21223
       }
     },
     {
       "feature": "wind_onshore_stress_3d",
       "label": "3-Day Onshore Wind Stress Proxy",
-      "mean_abs_shap": 0.08385,
+      "mean_abs_shap": 0.20657,
       "per_class_mean_abs_shap": {
-        "Low": 0.09099,
-        "Moderate": 0.14091,
-        "High": 0.01965
+        "Low": 0.22131,
+        "Moderate": 0.19032,
+        "High": 0.20808
       }
     },
     {
-      "feature": "precip_sum_3d",
-      "label": "3-Day Cumulative Rainfall (Runoff Proxy)",
-      "mean_abs_shap": 0.0695,
+      "feature": "wind_gusts_max_7d",
+      "label": "7-Day Peak Wind Gusts",
+      "mean_abs_shap": 0.1766,
       "per_class_mean_abs_shap": {
-        "Low": 0.09645,
-        "Moderate": 0.10279,
-        "High": 0.00927
+        "Low": 0.26023,
+        "Moderate": 0.12794,
+        "High": 0.14162
       }
     },
     {
-      "feature": "wave_energy_mean_3d",
-      "label": "3-Day Mean Wave Energy Flux",
-      "mean_abs_shap": 0.064,
+      "feature": "precip_sum_7d",
+      "label": "7-Day Cumulative Rainfall (Runoff Proxy)",
+      "mean_abs_shap": 0.16982,
       "per_class_mean_abs_shap": {
-        "Low": 0.05859,
-        "Moderate": 0.02119,
-        "High": 0.11223
+        "Low": 0.15523,
+        "Moderate": 0.0926,
+        "High": 0.26164
       }
     },
     {
-      "feature": "wind_speed_max",
-      "label": "Daily Peak Wind Speed (10m)",
-      "mean_abs_shap": 0.0556,
+      "feature": "days_since_last_sat_obs",
+      "label": "Days Since Last Clear Sentinel-2 Pass",
+      "mean_abs_shap": 0.16879,
       "per_class_mean_abs_shap": {
-        "Low": 0.02496,
-        "Moderate": 0.03703,
-        "High": 0.10479
+        "Low": 0.17714,
+        "Moderate": 0.06555,
+        "High": 0.26366
       }
     },
     {
-      "feature": "precip_sum_30d",
-      "label": "30-Day Cumulative Rainfall (Monsoon Saturation)",
-      "mean_abs_shap": 0.05265,
+      "feature": "latest_min_width_m",
+      "label": "Latest Observed Min Channel Width",
+      "mean_abs_shap": 0.15588,
       "per_class_mean_abs_shap": {
-        "Low": 0.04688,
-        "Moderate": 0.02555,
-        "High": 0.08552
+        "Low": 0.15566,
+        "Moderate": 0.0663,
+        "High": 0.24568
       }
     },
     {
-      "feature": "wave_height_mean_3d",
-      "label": "3-Day Mean Wave Height",
-      "mean_abs_shap": 0.04851,
+      "feature": "wave_energy_max_14d",
+      "label": "14-Day Peak Wave Energy Flux",
+      "mean_abs_shap": 0.15575,
       "per_class_mean_abs_shap": {
-        "Low": 0.03634,
-        "Moderate": 0.02845,
-        "High": 0.08074
+        "Low": 0.12288,
+        "Moderate": 0.13118,
+        "High": 0.21319
       }
     },
     {
-      "feature": "onshore_wave_alignment",
-      "label": "Onshore Wave Incidence Alignment (cos)",
-      "mean_abs_shap": 0.03477,
+      "feature": "cos_doy",
+      "label": "Seasonal Cycle (cos day-of-year)",
+      "mean_abs_shap": 0.13469,
       "per_class_mean_abs_shap": {
-        "Low": 0.01639,
-        "Moderate": 0.06031,
-        "High": 0.02759
+        "Low": 0.08625,
+        "Moderate": 0.17185,
+        "High": 0.14595
       }
     },
     {
-      "feature": "wave_height_mean",
-      "label": "Daily Mean Significant Wave Height",
-      "mean_abs_shap": 0.03386,
+      "feature": "latest_sandbar_area_m2",
+      "label": "Latest Observed Sandbar Area",
+      "mean_abs_shap": 0.12889,
       "per_class_mean_abs_shap": {
-        "Low": 0.06727,
-        "Moderate": 0.02064,
-        "High": 0.01366
-      }
-    },
-    {
-      "feature": "onshore_wave_power",
-      "label": "Onshore-Directed Wave Power",
-      "mean_abs_shap": 0.03095,
-      "per_class_mean_abs_shap": {
-        "Low": 0.03933,
-        "Moderate": 0.04541,
-        "High": 0.00811
-      }
-    },
-    {
-      "feature": "swell_height_max",
-      "label": "Daily Peak Swell Wave Height",
-      "mean_abs_shap": 0.02614,
-      "per_class_mean_abs_shap": {
-        "Low": 0.04767,
-        "Moderate": 0.02433,
-        "High": 0.00641
+        "Low": 0.22247,
+        "Moderate": 0.12651,
+        "High": 0.0377
       }
     },
     {
       "feature": "precip_sum_mm",
       "label": "Daily Rainfall",
-      "mean_abs_shap": 0.02364,
+      "mean_abs_shap": 0.12014,
       "per_class_mean_abs_shap": {
-        "Low": 0.03917,
-        "Moderate": 0.0088,
-        "High": 0.02294
+        "Low": 0.22247,
+        "Moderate": 0.05763,
+        "High": 0.08032
       }
     },
     {
-      "feature": "wave_energy_flux",
-      "label": "Daily Wave Energy Flux (Hs^2 * Tp)",
-      "mean_abs_shap": 0.02261,
+      "feature": "onshore_wave_alignment",
+      "label": "Onshore Wave Incidence Alignment (cos)",
+      "mean_abs_shap": 0.106,
       "per_class_mean_abs_shap": {
-        "Low": 0.04082,
-        "Moderate": 0.01695,
-        "High": 0.01005
+        "Low": 0.10147,
+        "Moderate": 0.08571,
+        "High": 0.13083
+      }
+    },
+    {
+      "feature": "precip_sum_3d",
+      "label": "3-Day Cumulative Rainfall (Runoff Proxy)",
+      "mean_abs_shap": 0.09954,
+      "per_class_mean_abs_shap": {
+        "Low": 0.1732,
+        "Moderate": 0.08378,
+        "High": 0.04165
+      }
+    },
+    {
+      "feature": "wind_speed_max",
+      "label": "Daily Peak Wind Speed (10m)",
+      "mean_abs_shap": 0.08706,
+      "per_class_mean_abs_shap": {
+        "Low": 0.09207,
+        "Moderate": 0.05287,
+        "High": 0.11623
+      }
+    },
+    {
+      "feature": "onshore_wave_power",
+      "label": "Onshore-Directed Wave Power",
+      "mean_abs_shap": 0.08556,
+      "per_class_mean_abs_shap": {
+        "Low": 0.03075,
+        "Moderate": 0.09803,
+        "High": 0.1279
       }
     },
     {
       "feature": "wave_period_mean",
       "label": "Daily Mean Wave Period",
-      "mean_abs_shap": 0.01751,
+      "mean_abs_shap": 0.0761,
       "per_class_mean_abs_shap": {
-        "Low": 0.0129,
-        "Moderate": 0.0146,
-        "High": 0.02502
+        "Low": 0.02874,
+        "Moderate": 0.06545,
+        "High": 0.13412
       }
     },
     {
-      "feature": "swell_energy_flux",
-      "label": "Daily Swell Energy Flux",
-      "mean_abs_shap": 0.01637,
+      "feature": "precip_sum_30d",
+      "label": "30-Day Cumulative Rainfall (Monsoon Saturation)",
+      "mean_abs_shap": 0.06577,
       "per_class_mean_abs_shap": {
-        "Low": 0.0191,
-        "Moderate": 0.02057,
-        "High": 0.00944
+        "Low": 0.03401,
+        "Moderate": 0.09043,
+        "High": 0.07288
+      }
+    },
+    {
+      "feature": "wave_height_mean",
+      "label": "Daily Mean Significant Wave Height",
+      "mean_abs_shap": 0.05496,
+      "per_class_mean_abs_shap": {
+        "Low": 0.06174,
+        "Moderate": 0.08185,
+        "High": 0.0213
+      }
+    },
+    {
+      "feature": "wave_energy_mean_3d",
+      "label": "3-Day Mean Wave Energy Flux",
+      "mean_abs_shap": 0.05486,
+      "per_class_mean_abs_shap": {
+        "Low": 0.07309,
+        "Moderate": 0.0269,
+        "High": 0.06457
       }
     },
     {
       "feature": "pressure_drop_3d",
       "label": "3-Day Surface Pressure Drop",
-      "mean_abs_shap": 0.01543,
+      "mean_abs_shap": 0.05477,
       "per_class_mean_abs_shap": {
-        "Low": 0.0258,
-        "Moderate": 0.01354,
-        "High": 0.00696
+        "Low": 0.07037,
+        "Moderate": 0.05733,
+        "High": 0.03659
       }
     },
     {
       "feature": "swell_height_mean",
       "label": "Daily Mean Swell Wave Height",
-      "mean_abs_shap": 0.01029,
+      "mean_abs_shap": 0.05188,
       "per_class_mean_abs_shap": {
-        "Low": 0.01129,
-        "Moderate": 0.01375,
-        "High": 0.00582
+        "Low": 0.03022,
+        "Moderate": 0.04802,
+        "High": 0.07741
+      }
+    },
+    {
+      "feature": "wave_height_mean_3d",
+      "label": "3-Day Mean Wave Height",
+      "mean_abs_shap": 0.04696,
+      "per_class_mean_abs_shap": {
+        "Low": 0.0351,
+        "Moderate": 0.05994,
+        "High": 0.04583
+      }
+    },
+    {
+      "feature": "swell_height_max",
+      "label": "Daily Peak Swell Wave Height",
+      "mean_abs_shap": 0.04358,
+      "per_class_mean_abs_shap": {
+        "Low": 0.06437,
+        "Moderate": 0.04267,
+        "High": 0.0237
+      }
+    },
+    {
+      "feature": "wave_energy_flux",
+      "label": "Daily Wave Energy Flux (Hs^2 * Tp)",
+      "mean_abs_shap": 0.0336,
+      "per_class_mean_abs_shap": {
+        "Low": 0.0455,
+        "Moderate": 0.042,
+        "High": 0.0133
+      }
+    },
+    {
+      "feature": "swell_energy_flux",
+      "label": "Daily Swell Energy Flux",
+      "mean_abs_shap": 0.03188,
+      "per_class_mean_abs_shap": {
+        "Low": 0.03119,
+        "Moderate": 0.03286,
+        "High": 0.03158
       }
     },
     {
       "feature": "wave_height_max",
       "label": "Daily Peak Wave Height",
-      "mean_abs_shap": 0.00704,
+      "mean_abs_shap": 0.03141,
       "per_class_mean_abs_shap": {
-        "Low": 0.00886,
-        "Moderate": 0.00677,
-        "High": 0.00549
+        "Low": 0.03227,
+        "Moderate": 0.04167,
+        "High": 0.0203
       }
     }
   ],
@@ -317,31 +317,31 @@
     "predicted_risk": "Low",
     "top_drivers": [
       {
-        "feature": "swell_height_mean_7d",
-        "label": "7-Day Mean Swell Height",
-        "value": 0.377,
-        "unit": "m",
-        "shap_value": 0.5708,
+        "feature": "sin_doy",
+        "label": "Seasonal Cycle (sin day-of-year)",
+        "value": -0.421,
+        "unit": "index",
+        "shap_value": 1.0029,
         "direction": "increases_likelihood",
-        "summary": "7-Day Mean Swell Height (0.38 m) increases likelihood (SHAP +0.571)"
+        "summary": "Seasonal Cycle (sin day-of-year) (-0.42) increases likelihood (SHAP +1.003)"
+      },
+      {
+        "feature": "wave_height_max_7d",
+        "label": "7-Day Max Wave Height",
+        "value": 0.64,
+        "unit": "m",
+        "shap_value": 0.7403,
+        "direction": "increases_likelihood",
+        "summary": "7-Day Max Wave Height (0.64 m) increases likelihood (SHAP +0.740)"
       },
       {
         "feature": "precip_sum_14d",
         "label": "14-Day Cumulative Rainfall (Watershed Load)",
         "value": 6.1,
         "unit": "mm",
-        "shap_value": 0.3721,
+        "shap_value": 0.5625,
         "direction": "increases_likelihood",
-        "summary": "14-Day Cumulative Rainfall (Watershed Load) (6.10 mm) increases likelihood (SHAP +0.372)"
-      },
-      {
-        "feature": "cos_doy",
-        "label": "Seasonal Cycle (cos day-of-year)",
-        "value": 0.907,
-        "unit": "index",
-        "shap_value": 0.2563,
-        "direction": "increases_likelihood",
-        "summary": "Seasonal Cycle (cos day-of-year) (0.91) increases likelihood (SHAP +0.256)"
+        "summary": "14-Day Cumulative Rainfall (Watershed Load) (6.10 mm) increases likelihood (SHAP +0.563)"
       }
     ]
   },

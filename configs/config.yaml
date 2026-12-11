@@ -16,8 +16,8 @@ aoi:
   # Metric CRS for Goa (UTM Zone 43N) for accurate area (m^2) and width (m)
   target_crs: "EPSG:32643"
   resolution_m: 10.0
-  # Focused corridor around the River Sal bar/mouth between Betul & Cutbona approach
-  mouth_corridor_bbox: [73.938, 15.139, 73.953, 15.152]
+  # Tightly focused corridor around the River Sal bar/mouth throat (excludes Betul mountain & inland banks)
+  mouth_corridor_bbox: [73.9435, 15.1415, 73.9522, 15.1520]
   # Coastline outward normal azimuth (degrees clockwise from North; WSW facing Arabian Sea)
   coast_normal_deg: 255.0
 
@@ -44,7 +44,8 @@ satellite_model:
     mndwi_water_min: 0.00
     ndvi_veg_min: 0.25
     bsi_sand_min: -0.05
-    water_buffer_px: 35
+    water_buffer_px: 8
+    cloud_halo_dilation_px: 3
   split:
     train_frac: 0.70
     val_frac: 0.15
@@ -69,8 +70,9 @@ satellite_model:
     opening_kernel_px: 2
     min_sandbar_area_m2: 400.0
     # Latitude band across the immediate river mouth throat for width measurement
-    mouth_transect_lat_band: [15.140, 15.149]
+    mouth_transect_lat_band: [15.1418, 15.1490]
     min_channel_run_px: 2
+    persistent_veg_fraction_max: 0.35
 
 metocean:
   marine_api_url: "https://marine-api.open-meteo.com/v1/marine"

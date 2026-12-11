@@ -14,33 +14,33 @@
 
 | Model | Test Macro-F1 | Test Accuracy | Sandbar IoU | Sandbar Precision | Sandbar Recall |
 |---|---:|---:|---:|---:|---:|
-| Spectral Rule Baseline | 0.9317 | 0.9307 | 0.8285 | 0.8285 | 1.0 |
-| **Pixel Random Forest (Production)** | **0.9658** | **0.9659** | **0.9107** | **0.9183** | **0.9909** |
+| Spectral Rule Baseline | 0.9126 | 0.9116 | 0.7908 | 0.7908 | 1.0 |
+| **Pixel Random Forest (Production)** | **0.9626** | **0.9627** | **0.8995** | **0.9246** | **0.9707** |
 
 ### Observed Mouth Morphology Summary (105 Clear Scenes)
 - **Date Range:** `2019-01-05` to `2026-12-09`
-- **Latest Sandbar Area:** `120100.0` m²
-- **Latest Est. Min Channel Width:** `60.0` m
-- **Historical Min / Max Sandbar Area:** `9100.0` – `326300.0` m²
+- **Latest Sandbar Area:** `95300.0` m²
+- **Latest Est. Min Channel Width:** `21.66` m
+- **Historical Min / Max Sandbar Area:** `0.0` – `132800.0` m²
 
 ---
 
 ## Model 2: Siltation Risk Classifier (XGBoost + Optuna)
 
 - **Chronological Holdout:** Train `2021-10-01` → `2025-11-22` (1514 rows) | Test `2025-11-23` → `2026-12-06` (379 rows)
-- **CV Protocol:** `TimeSeriesSplit(n_splits=5, gap=14d)` | Optuna trials: 40 (Best CV Macro-F1: `0.6936`)
+- **CV Protocol:** `TimeSeriesSplit(n_splits=5, gap=14d)` | Optuna trials: 40 (Best CV Macro-F1: `0.7713`)
 
 | Model | Test Macro-F1 (95% CI) | Test Accuracy | High-Risk Recall | ROC-AUC (OvR) |
 |---|---:|---:|---:|---:|
-| Majority Class Dummy | 0.2518 (0.2398–0.2637) | 0.6069 | 0.0 | — |
-| Logistic Regression Baseline | 0.6594 (0.6083–0.7102) | 0.6966 | 0.7447 | 0.8674 |
-| **Optuna-Tuned XGBoost (Production)** | **0.7351 (0.678–0.7767)** | **0.7995** | **0.6383** | **0.912** |
+| Majority Class Dummy | 0.2477 (0.2347–0.2598) | 0.591 | 0.0 | — |
+| Logistic Regression Baseline | 0.6911 (0.6331–0.7407) | 0.7414 | 0.5977 | 0.8796 |
+| **Optuna-Tuned XGBoost (Production)** | **0.7184 (0.6675–0.7628)** | **0.7731** | **0.6897** | **0.9105** |
 
 ### Holdout Slice Performance
 
 | Slice | Samples | Macro-F1 | Accuracy |
 |---|---:|---:|---:|
-| `source_satellite_observed` | 97 | 0.3429 | 0.5773 |
-| `source_physics_proxy` | 282 | 0.8413 | 0.8759 |
-| `monsoon_jun_sep` | 122 | 0.854 | 0.877 |
-| `non_monsoon` | 257 | 0.3643 | 0.7626 |
+| `source_satellite_observed` | 97 | 0.305 | 0.4948 |
+| `source_physics_proxy` | 282 | 0.8299 | 0.8688 |
+| `monsoon_jun_sep` | 122 | 0.8396 | 0.8607 |
+| `non_monsoon` | 257 | 0.3641 | 0.7315 |

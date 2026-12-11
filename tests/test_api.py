@@ -96,3 +96,58 @@ def test_api_endpoints(tmp_path: Path) -> None:
         assert len(pred["top_drivers"]) == 3
         assert abs(sum(pred["probabilities"].values()) - 1.0) < 0.02
         assert pred["advisory_only"] is True
+
+        # Root endpoint check
+        r_root = client.get("/")
+        assert r_root.status_code == 200
+        assert "/api/v1/advisory/decision-context" in r_root.json()["endpoints"]
+
+        # Decision context endpoint: overnight storm jump should flag yesterday's report as potentially misleading
+        dc_payload = {
+            "use_live_forecast": False,
+            "forecast_days": 2,
+            "latest_report_date": "2025-07-09",
+            "older_channel_reports": [
+                {"date": "2025-07-01", "reported_min_depth_m": 2.8, "reported_min_width_m": 55.0, "status": "clear"},
+                {"date": "2025-07-09", "reported_min_depth_m": 2.4, "reported_min_width_m": 48.0, "status": "shoaling"},
+            ],
+            "metocean_history": [
+                {
+                    "date": "2025-07-09",
+                    "wave_height_mean": 0.6,
+                    "wave_height_max": 0.8,
+                    "wave_period_mean": 7.0,
+                    "wave_direction_deg": 255.0,
+                    "swell_height_mean": 0.4,
+                    "swell_period_mean": 8.0,
+                    "precip_sum_mm": 0.0,
+                    "wind_speed_mean": 8.0,
+                    "wind_speed_max": 12.0,
+                    "wind_gusts_max": 16.0,
+                    "wind_direction_deg": 250.0,
+                    "surface_pressure_mean": 1012.0,
+                },
+                {
+                    "date": "2025-07-10",
+                    "wave_height_mean": 2.5,
+                    "wave_height_max": 3.4,
+                    "wave_period_mean": 10.5,
+                    "wave_direction_deg": 255.0,
+                    "swell_height_mean": 2.0,
+                    "swell_period_mean": 11.5,
+                    "precip_sum_mm": 90.0,
+                    "wind_speed_mean": 25.0,
+                    "wind_speed_max": 38.0,
+                    "wind_gusts_max": 54.0,
+                    "wind_direction_deg": 250.0,
+                    "surface_pressure_mean": 1003.0,
+                },
+            ],
+        }
+        r_dc = client.post("/api/v1/advisory/decision-context", json=dc_payload)
+        assert r_dc.status_code == 200
+        dc = r_dc.json()
+        assert dc["stream_3_historical_trends"]["older_channel_reports_summary"]["depth_trend_m"] == -0.4
+        assert dc["freshness_and_shift_alert"]["may_be_misleading_today"] is True
+        assert dc["freshness_and_shift_alert"]["validity_status"] == "potentially_misleading_inspect"
+        assert dc["advisory_only"] is True

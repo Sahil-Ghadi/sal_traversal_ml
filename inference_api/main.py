@@ -16,6 +16,7 @@ from fastapi import FastAPI, HTTPException, Query
 from pydantic import BaseModel, Field
 
 from src.common.config_loader import AppConfig, ensure_project_dirs, load_config
+from src.siltation.advisory import assess_staleness_and_shift_risk, compute_historical_trend_summary
 from src.siltation.build_dataset import SILTATION_FEATURES, engineer_features
 from src.siltation.explain import explain_single_prediction
 from src.siltation.fetch_metocean import fetch_live_history_and_forecast
@@ -58,6 +59,31 @@ class PredictSiltationRequest(BaseModel):
     feature_overrides: dict[str, float] | None = Field(
         default=None,
         description="Optional direct pre-engineered feature overrides for deterministic simulation.",
+    )
+
+
+class OlderChannelReportInput(BaseModel):
+    date: str = Field(..., description="YYYY-MM-DD date of older channel report / sounding")
+    reported_min_depth_m: float | None = Field(default=None, ge=0.0)
+    reported_min_width_m: float | None = Field(default=None, ge=0.0)
+    status: str | None = Field(default=None, description="e.g. clear, shoaling, narrow, shifted, caution")
+    notes: str | None = None
+
+
+class DecisionContextRequest(BaseModel):
+    use_live_forecast: bool = True
+    forecast_days: int = Field(default=3, ge=1, le=7)
+    latest_report_date: str | None = Field(
+        default=None,
+        description="Date of the most recent channel/fishermen report to check if overnight shifts make it misleading today.",
+    )
+    older_channel_reports: list[OlderChannelReportInput] | None = Field(
+        default=None,
+        description="Optional older channel reports to fuse with Model 1 satellite morphology trends.",
+    )
+    metocean_history: list[DailyMetoceanInput] | None = Field(
+        default=None,
+        description="Optional custom daily metocean series instead of live Open-Meteo.",
     )
 
 
@@ -199,6 +225,36 @@ def create_app(config_path: str | Path | None = None) -> FastAPI:
             app.state.service = ServiceState(cfg)
         return app.state.service
 
+    def _metocean_inputs_to_df(items: list[DailyMetoceanInput]) -> pd.DataFrame:
+        rows = []
+        for item in items:
+            d = item.model_dump()
+            d["wave_period_max"] = d["wave_period_max"] or d["wave_period_mean"]
+            d["swell_height_max"] = d["swell_height_max"] or d["swell_height_mean"]
+            d["rain_sum_mm"] = d["rain_sum_mm"] if d["rain_sum_mm"] is not None else d["precip_sum_mm"]
+            d["surface_pressure_min"] = d["surface_pressure_min"] or d["surface_pressure_mean"]
+            rows.append(d)
+        return pd.DataFrame(rows)
+
+    @app.get("/")
+    def root() -> dict[str, Any]:
+        svc = _svc()
+        return {
+            "service": svc.cfg.project.name,
+            "location": svc.cfg.project.location_name,
+            "docs_url": "/docs",
+            "endpoints": [
+                "/health",
+                "/api/v1/sandbar/trends",
+                "/api/v1/sandbar/overlay",
+                "/api/v1/siltation/forecast",
+                "/api/v1/siltation/predict",
+                "/api/v1/advisory/decision-context",
+                "/api/v1/model-card",
+            ],
+            "advisory_only": True,
+        }
+
     @app.get("/health")
     def health() -> dict[str, Any]:
         svc = _svc()
@@ -285,15 +341,7 @@ def create_app(config_path: str | Path | None = None) -> FastAPI:
         feature_names = svc.siltation_schema.get("features", SILTATION_FEATURES)
 
         if req.metocean_history:
-            rows = []
-            for item in req.metocean_history:
-                d = item.model_dump()
-                d["wave_period_max"] = d["wave_period_max"] or d["wave_period_mean"]
-                d["swell_height_max"] = d["swell_height_max"] or d["swell_height_mean"]
-                d["rain_sum_mm"] = d["rain_sum_mm"] if d["rain_sum_mm"] is not None else d["precip_sum_mm"]
-                d["surface_pressure_min"] = d["surface_pressure_min"] or d["surface_pressure_mean"]
-                rows.append(d)
-            raw_df = pd.DataFrame(rows)
+            raw_df = _metocean_inputs_to_df(req.metocean_history)
             feat_df = engineer_features(
                 raw_df,
                 sandbar_metrics=svc.sandbar_metrics if not svc.sandbar_metrics.empty else None,
@@ -361,6 +409,95 @@ def create_app(config_path: str | Path | None = None) -> FastAPI:
             "advisory_only": True,
             "safety_notice": svc.cfg.project.safety_disclaimer,
         }
+
+    def _build_decision_context(req: DecisionContextRequest) -> dict[str, Any]:
+        svc = _svc()
+        if req.metocean_history:
+            raw_df = _metocean_inputs_to_df(req.metocean_history)
+        elif req.use_live_forecast:
+            try:
+                raw_df = fetch_live_history_and_forecast(svc.cfg, past_days=35, forecast_days=req.forecast_days)
+            except Exception as exc:
+                raise HTTPException(status_code=502, detail=f"Failed fetching live Open-Meteo data: {exc}") from exc
+        else:
+            raise HTTPException(status_code=400, detail="Provide `metocean_history` or set `use_live_forecast=true`.")
+
+        feat_df = engineer_features(
+            raw_df,
+            sandbar_metrics=svc.sandbar_metrics if not svc.sandbar_metrics.empty else None,
+            coast_normal_deg=svc.cfg.aoi.coast_normal_deg,
+            lunar_reference_date=svc.cfg.siltation_model["lunar_reference_date"],
+        )
+
+        # Anchor "today" to today's date if present in live window, else latest history row
+        today_iso = date.today().isoformat()
+        if req.metocean_history:
+            horizon_df = feat_df.tail(min(req.forecast_days, len(feat_df))).reset_index(drop=True)
+            today_row = feat_df.tail(1)
+        else:
+            future_slice = feat_df[feat_df["date"] >= today_iso]
+            horizon_df = (future_slice.head(req.forecast_days) if not future_slice.empty else feat_df.tail(req.forecast_days)).reset_index(drop=True)
+            today_row = horizon_df.iloc[[0]]
+
+        today_date = str(today_row["date"].iloc[0])
+        today_pred = _score_feature_row(svc, today_row, today_date)
+        outlook = [
+            _score_feature_row(svc, horizon_df.iloc[[i]], str(horizon_df["date"].iloc[i])).model_dump()
+            for i in range(len(horizon_df))
+        ]
+
+        reports_list = [r.model_dump() for r in req.older_channel_reports] if req.older_channel_reports else None
+        ref_report_date = req.latest_report_date
+        if not ref_report_date and reports_list:
+            ref_report_date = max(r["date"] for r in reports_list)
+
+        trend_summary = compute_historical_trend_summary(
+            svc.sandbar_metrics,
+            older_channel_reports=reports_list,
+        )
+        latest_sat_date = (
+            str(svc.sandbar_metrics["date"].sort_values().iloc[-1])
+            if not svc.sandbar_metrics.empty
+            else None
+        )
+        staleness = assess_staleness_and_shift_risk(
+            today_date=today_date,
+            today_risk=today_pred.predicted_risk,
+            today_probs=today_pred.probabilities,
+            feature_history_df=feat_df,
+            latest_satellite_date=latest_sat_date,
+            latest_report_date=ref_report_date,
+        )
+
+        return {
+            "location": svc.cfg.project.location_name,
+            "evaluated_date": today_date,
+            "stream_3_historical_trends": trend_summary,
+            "stream_4_current_forecast": {
+                "today": today_pred.model_dump(),
+                "multi_day_outlook": outlook,
+            },
+            "freshness_and_shift_alert": staleness,
+            "advisory_only": True,
+            "safety_notice": svc.cfg.project.safety_disclaimer,
+        }
+
+    @app.get("/api/v1/advisory/decision-context")
+    def get_decision_context(
+        forecast_days: int = Query(default=3, ge=1, le=7),
+        latest_report_date: str | None = Query(default=None, description="YYYY-MM-DD date of last channel/fishermen report"),
+    ) -> dict[str, Any]:
+        return _build_decision_context(
+            DecisionContextRequest(
+                use_live_forecast=True,
+                forecast_days=forecast_days,
+                latest_report_date=latest_report_date,
+            )
+        )
+
+    @app.post("/api/v1/advisory/decision-context")
+    def post_decision_context(req: DecisionContextRequest) -> dict[str, Any]:
+        return _build_decision_context(req)
 
     @app.get("/api/v1/model-card")
     def get_model_card() -> dict[str, Any]:

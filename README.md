@@ -94,4 +94,5 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 | `GET` | `/api/v1/sandbar/overlay` | Latest (or `?date=YYYY-MM-DD`) GeoJSON sandbar polygon overlay |
 | `POST` | `/api/v1/siltation/predict` | `Low` / `Moderate` / `High` risk prediction + class probabilities + top-3 SHAP drivers |
 | `GET` | `/api/v1/siltation/forecast` | 7-day daily siltation risk forecast with per-day SHAP explanations |
+| `GET` / `POST` | `/api/v1/advisory/decision-context` | Combined historical trends (satellite + older reports), current forecast, and "yesterday's info may be misleading today" staleness/shift alert |
 | `GET` | `/api/v1/model-card` | Evaluation metrics, baselines, feature metadata, and operational boundaries |

@@ -11,137 +11,137 @@
   },
   "optuna": {
     "n_trials": 40,
-    "best_cv_macro_f1": 0.6936,
+    "best_cv_macro_f1": 0.7713,
     "best_params": {
-      "n_estimators": 144,
-      "max_depth": 6,
-      "learning_rate": 0.06913792826854318,
-      "subsample": 0.8723102351683589,
-      "colsample_bytree": 0.8769571712580155,
-      "min_child_weight": 1,
-      "reg_alpha": 0.028650300396952467,
-      "reg_lambda": 0.05312214997777166
+      "n_estimators": 249,
+      "max_depth": 5,
+      "learning_rate": 0.08251043524407352,
+      "subsample": 0.6949091952731729,
+      "colsample_bytree": 0.7575767332686055,
+      "min_child_weight": 4,
+      "reg_alpha": 0.00015390331692503715,
+      "reg_lambda": 1.0943885958499748
     }
   },
   "baselines": {
     "majority_dummy": {
-      "macro_f1": 0.2518,
+      "macro_f1": 0.2477,
       "macro_f1_ci95": [
-        0.2398,
-        0.2637
+        0.2347,
+        0.2598
       ],
-      "weighted_f1": 0.4584,
-      "accuracy": 0.6069,
+      "weighted_f1": 0.4391,
+      "accuracy": 0.591,
       "roc_auc_ovr": null,
       "high_risk_recall": 0.0,
       "confusion_matrix": [
         [
-          230,
+          224,
           0,
           0
         ],
         [
-          55,
+          68,
           0,
           0
         ],
         [
-          94,
+          87,
           0,
           0
         ]
       ],
       "classification_report": {
         "Low": {
-          "precision": 0.6068601583113457,
+          "precision": 0.5910290237467019,
           "recall": 1.0,
-          "f1-score": 0.7553366174055829,
-          "support": 230.0
+          "f1-score": 0.7429519071310116,
+          "support": 224.0
         },
         "Moderate": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 55.0
+          "support": 68.0
         },
         "High": {
           "precision": 0.0,
           "recall": 0.0,
           "f1-score": 0.0,
-          "support": 94.0
+          "support": 87.0
         },
-        "accuracy": 0.6068601583113457,
+        "accuracy": 0.5910290237467019,
         "macro avg": {
-          "precision": 0.2022867194371152,
+          "precision": 0.19700967458223395,
           "recall": 0.3333333333333333,
-          "f1-score": 0.25177887246852765,
+          "f1-score": 0.24765063571033719,
           "support": 379.0
         },
         "weighted avg": {
-          "precision": 0.3682792517456715,
-          "recall": 0.6068601583113457,
-          "f1-score": 0.45838369921710836,
+          "precision": 0.34931530691097945,
+          "recall": 0.5910290237467019,
+          "f1-score": 0.43910614036239204,
           "support": 379.0
         }
       }
     },
     "logistic_regression": {
-      "macro_f1": 0.6594,
+      "macro_f1": 0.6911,
       "macro_f1_ci95": [
-        0.6083,
-        0.7102
+        0.6331,
+        0.7407
       ],
-      "weighted_f1": 0.7089,
-      "accuracy": 0.6966,
-      "roc_auc_ovr": 0.8674,
-      "high_risk_recall": 0.7447,
+      "weighted_f1": 0.7485,
+      "accuracy": 0.7414,
+      "roc_auc_ovr": 0.8796,
+      "high_risk_recall": 0.5977,
       "confusion_matrix": [
         [
-          155,
+          186,
+          36,
+          2
+        ],
+        [
+          22,
           43,
-          32
+          3
         ],
         [
-          4,
-          39,
-          12
-        ],
-        [
+          18,
           17,
-          7,
-          70
+          52
         ]
       ],
       "classification_report": {
         "Low": {
-          "precision": 0.8806818181818182,
-          "recall": 0.6739130434782609,
-          "f1-score": 0.7635467980295566,
-          "support": 230.0
+          "precision": 0.8230088495575221,
+          "recall": 0.8303571428571429,
+          "f1-score": 0.8266666666666667,
+          "support": 224.0
         },
         "Moderate": {
-          "precision": 0.43820224719101125,
-          "recall": 0.7090909090909091,
-          "f1-score": 0.5416666666666666,
-          "support": 55.0
+          "precision": 0.4479166666666667,
+          "recall": 0.6323529411764706,
+          "f1-score": 0.524390243902439,
+          "support": 68.0
         },
         "High": {
-          "precision": 0.6140350877192983,
-          "recall": 0.7446808510638298,
-          "f1-score": 0.6730769230769231,
-          "support": 94.0
+          "precision": 0.9122807017543859,
+          "recall": 0.5977011494252874,
+          "f1-score": 0.7222222222222222,
+          "support": 87.0
         },
-        "accuracy": 0.6965699208443272,
+        "accuracy": 0.741424802110818,
         "macro avg": {
-          "precision": 0.6443063843640426,
-          "recall": 0.7092282678776666,
-          "f1-score": 0.6594301292577155,
+          "precision": 0.7277354059928584,
+          "recall": 0.6868037444863003,
+          "f1-score": 0.691093044263776,
           "support": 379.0
         },
         "weighted avg": {
-          "precision": 0.7503357256541895,
-          "recall": 0.6965699208443272,
-          "f1-score": 0.7089093957327057,
+          "precision": 0.7762024714692608,
+          "recall": 0.741424802110818,
+          "f1-score": 0.7484570006649935,
           "support": 379.0
         }
       }
@@ -149,62 +149,62 @@
   },
   "xgboost_tuned": {
     "test_metrics": {
-      "macro_f1": 0.7351,
+      "macro_f1": 0.7184,
       "macro_f1_ci95": [
-        0.678,
-        0.7767
+        0.6675,
+        0.7628
       ],
-      "weighted_f1": 0.8093,
-      "accuracy": 0.7995,
-      "roc_auc_ovr": 0.912,
-      "high_risk_recall": 0.6383,
+      "weighted_f1": 0.7765,
+      "accuracy": 0.7731,
+      "roc_auc_ovr": 0.9105,
+      "high_risk_recall": 0.6897,
       "confusion_matrix": [
         [
-          203,
-          27,
-          0
+          193,
+          30,
+          1
         ],
         [
-          11,
+          19,
           40,
-          4
+          9
         ],
         [
-          12,
-          22,
+          16,
+          11,
           60
         ]
       ],
       "classification_report": {
         "Low": {
-          "precision": 0.8982300884955752,
-          "recall": 0.8826086956521739,
-          "f1-score": 0.8903508771929824,
-          "support": 230.0
+          "precision": 0.8464912280701754,
+          "recall": 0.8616071428571429,
+          "f1-score": 0.8539823008849557,
+          "support": 224.0
         },
         "Moderate": {
-          "precision": 0.449438202247191,
-          "recall": 0.7272727272727273,
-          "f1-score": 0.5555555555555556,
-          "support": 55.0
+          "precision": 0.49382716049382713,
+          "recall": 0.5882352941176471,
+          "f1-score": 0.5369127516778524,
+          "support": 68.0
         },
         "High": {
-          "precision": 0.9375,
-          "recall": 0.6382978723404256,
-          "f1-score": 0.759493670886076,
-          "support": 94.0
+          "precision": 0.8571428571428571,
+          "recall": 0.6896551724137931,
+          "f1-score": 0.7643312101910829,
+          "support": 87.0
         },
-        "accuracy": 0.7994722955145118,
+        "accuracy": 0.7730870712401056,
         "macro avg": {
-          "precision": 0.7617227635809222,
-          "recall": 0.7493930984217756,
-          "f1-score": 0.7351333678782046,
+          "precision": 0.7324870819022866,
+          "recall": 0.7131658697961943,
+          "f1-score": 0.718408754251297,
           "support": 379.0
         },
         "weighted avg": {
-          "precision": 0.8428417453234243,
-          "recall": 0.7994722955145118,
-          "f1-score": 0.8093104548106403,
+          "precision": 0.7856615054689395,
+          "recall": 0.7730870712401056,
+          "f1-score": 0.7765142949840323,
           "support": 379.0
         }
       }
@@ -212,23 +212,23 @@
     "slice_metrics": {
       "source_satellite_observed": {
         "n_samples": 97,
-        "macro_f1": 0.3429,
-        "accuracy": 0.5773
+        "macro_f1": 0.305,
+        "accuracy": 0.4948
       },
       "source_physics_proxy": {
         "n_samples": 282,
-        "macro_f1": 0.8413,
-        "accuracy": 0.8759
+        "macro_f1": 0.8299,
+        "accuracy": 0.8688
       },
       "monsoon_jun_sep": {
         "n_samples": 122,
-        "macro_f1": 0.854,
-        "accuracy": 0.877
+        "macro_f1": 0.8396,
+        "accuracy": 0.8607
       },
       "non_monsoon": {
         "n_samples": 257,
-        "macro_f1": 0.3643,
-        "accuracy": 0.7626
+        "macro_f1": 0.3641,
+        "accuracy": 0.7315
       }
     },
     "artifact_path": "C:\\Users\\Sahil Ghadi\\Desktop\\Projects\\sal_traversal_ml\\artifacts\\siltation_xgb_model.joblib"

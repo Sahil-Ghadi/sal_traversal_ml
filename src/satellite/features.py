@@ -166,7 +166,12 @@ def generate_weak_mask(
     b08 = feature_stack[idx["B08"]]
     b11 = feature_stack[idx["B11"]]
 
-    valid = np.all(np.isfinite(feature_stack), axis=0) & (~np.isin(scl_10m, SCL_IGNORE_CODES))
+    cloud_pixels = np.isin(scl_10m, (3, 8, 9, 10))
+    halo_px = int(thresholds.get("cloud_halo_dilation_px", 0))
+    if halo_px > 0 and np.any(cloud_pixels):
+        cloud_pixels = binary_dilation(cloud_pixels, iterations=halo_px)
+
+    valid = np.all(np.isfinite(feature_stack), axis=0) & (~np.isin(scl_10m, SCL_IGNORE_CODES)) & (~cloud_pixels)
     mask = np.full(scl_10m.shape, ignore_label, dtype=np.int16)
 
     # 1. Water pixels (spectral confirmation + SCL water class 6 + sunglint guard)

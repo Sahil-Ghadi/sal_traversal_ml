@@ -13,7 +13,7 @@ import pandas as pd
 import rasterio.features
 from pyproj import Transformer
 from rasterio.transform import Affine
-from scipy.ndimage import binary_closing, binary_opening, distance_transform_edt
+from scipy.ndimage import binary_closing, binary_dilation, binary_opening, distance_transform_edt
 from shapely.geometry import mapping, shape
 from shapely.ops import transform as shapely_transform
 
@@ -173,6 +173,52 @@ def polygonize_sandbars(
     return polygons, round(total_area_m2, 2)
 
 
+def _build_active_channel_mask(
+    manifest: pd.DataFrame,
+    persistent_veg_fraction_max: float = 0.35,
+    channel_buffer_px: int = 8,
+) -> np.ndarray | None:
+    """
+    Build a multi-scene active channel/sandbar envelope excluding permanent upland/hills.
+
+    Pixels that are vegetated in >= `persistent_veg_fraction_max` of clear scenes (and never water)
+    or lie > `channel_buffer_px` away from recurring water are excluded from sandbar counts.
+    """
+    idx = {name: i for i, name in enumerate(FEATURE_NAMES)}
+    valid_cnt: np.ndarray | None = None
+    veg_cnt: np.ndarray | None = None
+    water_cnt: np.ndarray | None = None
+
+    for _, row in manifest.iterrows():
+        npz_path = Path(row["npz_path"])
+        if not npz_path.exists():
+            continue
+        data = np.load(npz_path)
+        features = data["features"]
+        orig_mask = data["mask"]
+        valid = np.all(np.isfinite(features), axis=0) & (orig_mask >= 0)
+        if valid_cnt is None:
+            valid_cnt = np.zeros(valid.shape, dtype=np.int32)
+            veg_cnt = np.zeros(valid.shape, dtype=np.int32)
+            water_cnt = np.zeros(valid.shape, dtype=np.int32)
+
+        ndvi = features[idx["NDVI"]]
+        mndwi = features[idx["MNDWI"]]
+        ndwi = features[idx["NDWI"]]
+        valid_cnt += valid.astype(np.int32)
+        veg_cnt += (valid & (ndvi >= 0.22)).astype(np.int32)
+        water_cnt += (valid & (mndwi > 0.05) & (ndwi > 0.05)).astype(np.int32)
+
+    if valid_cnt is None or veg_cnt is None or water_cnt is None:
+        return None
+
+    veg_frac = veg_cnt / np.maximum(valid_cnt, 1)
+    recurring_water = water_cnt >= min(2, int(np.max(water_cnt)))
+    near_water = binary_dilation(recurring_water, iterations=channel_buffer_px) if np.any(recurring_water) else np.ones_like(valid_cnt, dtype=bool)
+    persistent_upland = (veg_frac >= persistent_veg_fraction_max) & (water_cnt == 0)
+    return near_water & (~persistent_upland)
+
+
 def _predict_scene_classes(
     features: np.ndarray,
     valid_mask: np.ndarray,
@@ -212,6 +258,16 @@ def extract_all_trends(cfg: AppConfig, model_path: Path | None = None) -> pd.Dat
     closing_px = int(morph_cfg["closing_kernel_px"])
     min_run_px = int(morph_cfg.get("min_channel_run_px", 2))
     lat_band = morph_cfg["mouth_transect_lat_band"]
+    veg_frac_max = float(morph_cfg.get("persistent_veg_fraction_max", 0.35))
+    buffer_px = int(cfg.satellite_model["spectral_thresholds"].get("water_buffer_px", 8))
+
+    active_channel_mask = _build_active_channel_mask(
+        manifest,
+        persistent_veg_fraction_max=veg_frac_max,
+        channel_buffer_px=buffer_px,
+    )
+    if active_channel_mask is not None:
+        np.save(artifacts_dir / "active_channel_mask.npy", active_channel_mask)
 
     metric_rows: list[dict[str, Any]] = []
     all_geojson_features: list[dict[str, Any]] = []
@@ -252,6 +308,8 @@ def extract_all_trends(cfg: AppConfig, model_path: Path | None = None) -> pd.Dat
 
         corridor_mask = np.zeros((h, w), dtype=bool)
         corridor_mask[r0:r1, c0:c1] = True
+        if active_channel_mask is not None and active_channel_mask.shape == corridor_mask.shape:
+            corridor_mask &= active_channel_mask
 
         sandbar_raw = (pred_cls == 1) & corridor_mask & valid_mask
         sandbar_clean = clean_sandbar_mask(sandbar_raw, opening_px=opening_px, closing_px=closing_px)
